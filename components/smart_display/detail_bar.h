@@ -78,7 +78,8 @@ inline lv_obj_t *key(lv_obj_t *parent, const Rect &at, const char *glyph, lv_eve
   lv_obj_set_style_text_color(label, theme::color(theme::INK), 0);
   lv_label_set_text(label, glyph);
   lv_obj_center(label);
-  if (handler) lv_obj_add_event_cb(key, handler, LV_EVENT_SHORT_CLICKED, user);
+  overlay_card::touchable(key, at.h);
+  if (handler) lv_obj_add_event_cb(key, handler, LV_EVENT_CLICKED, user);
   return key;
 }
 
