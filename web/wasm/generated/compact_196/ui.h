@@ -151,7 +151,7 @@ lv_obj_add_style(root, style_page, (lv_state_t)(LV_PART_MAIN));
   lv_obj_set_style_pad_top(tile_scroll, 0, LV_PART_MAIN);
   lv_obj_set_style_width(tile_scroll, 1, LV_PART_MAIN);
   lv_obj_set_style_x(tile_scroll, 0, LV_PART_MAIN);
-  lv_obj_set_style_y(tile_scroll, 42, LV_PART_MAIN);
+  lv_obj_set_style_y(tile_scroll, 50, LV_PART_MAIN);
   lv_obj_set_style_bg_opa(tile_scroll, static_cast<uint8_t>(0.0f), LV_STATE_PRESSED);
   lv_obj_remove_flag(tile_scroll, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE));
   lv_obj_set_scrollbar_mode(tile_scroll, LV_SCROLLBAR_MODE_OFF);
@@ -270,7 +270,7 @@ screen_input::edge_snap_band = 77;
 settings_screen::hold_limit = 33;
 settings_screen::tap_limit = 0;
 settings_screen::attach_hold(lv_screen_active(), 37, 0,
-            overlay_card::screen_width() - 37 * 2, 42);
+            overlay_card::screen_width() - 37 * 2, 50);
 lv_obj_remove_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
 lv_obj_remove_flag(tile_scroll, LV_OBJ_FLAG_CLICKABLE);
 runtime_tiles::grid_bind(tile_scroll, 9, 49);
