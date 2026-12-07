@@ -178,7 +178,8 @@ inline void setup(lv_obj_t *parent, const lv_font_t *font, int width, int height
   // The look decides the class, never the glass: a wide panel draws the same rows, only at its own density.
   const bool large = ui::large();
   top = ui::px(large ? 100 : 52);
-  strip = height <= 200 && width >= 3 * height;
+  strip = height <= 200 && width >= 2 * height;
+  if (strip) top = ui::px(44);
   strip_width = width;
   // The three rows share the room under the title. A row wants the look's pitch, keeps at least a finger and
   // its words, and the three together never take more than what is left, so the card fits any glass it lands
@@ -357,7 +358,8 @@ inline int place(const Values &v) {
   }
   const int strip_left = (strip_width - showing * strip_row_width - (showing - 1) * strip_gap) / 2;
   int visible_slot = 0;
-  for (unsigned i = 0; i < 3; ++i) {
+  for (unsigned slot = 0; slot < 3; ++slot) {
+    const unsigned i = strip ? 2 - slot : slot;
     auto &row = rows[i];
     const bool visible = i == 0 ? v.color : i == 1 ? v.temperature : true;
     if (!visible) { lv_obj_add_flag(row.box, LV_OBJ_FLAG_HIDDEN); continue; }
@@ -367,7 +369,7 @@ inline int place(const Values &v) {
       strip_resize(row, strip_row_width);
     } else y += spacing;
   }
-  return y;
+  return strip ? top + row_h + row_gap : y;
 }
 // The light as it is now: each slider where the tile says, unless a finger holds it or has just let it go (its wish
 // is on its way and comes back through the tile). A white shade waits for the light's range; an off light shows only
