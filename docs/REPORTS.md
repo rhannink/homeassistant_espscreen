@@ -22,6 +22,8 @@ The full report, an opt-in on the page that says what it adds, also holds `layou
 their entity ids and options), every ESPHome log line of every screen, every warning Home Assistant kept, and the whole
 storage of the ESPHome entry (every entity it knows).
 
+The firmware uses the task snapshot header provided by the ESP-IDF version it is built with: the public header in ESP-IDF 6 and the private header in earlier releases.
+
 ## What never leaves
 
 `redaction.py` runs over every file: passwords, keys and tokens after their word, Wi-Fi names, IPv4 and IPv6 addresses,

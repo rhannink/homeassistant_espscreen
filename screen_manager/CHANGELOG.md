@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fix firmware compilation with ESP-IDF versions that moved the FreeRTOS task snapshot header.
+
 - Keep the WT32-SC01 and LilyGO T-Display-S3 Long profiles when updating from upstream.
 - Match the editor to compact cards and the LilyGO media card on short, wide screens.
 

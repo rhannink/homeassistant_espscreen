@@ -10,7 +10,12 @@
 #include <esp_memory_utils.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+// ESP-IDF 6 makes task snapshots public; earlier versions use the private header.
+#if __has_include(<freertos/freertos_debug.h>)
+#include <freertos/freertos_debug.h>
+#else
 #include <esp_private/freertos_debug.h>
+#endif
 
 namespace loop_record {
 
