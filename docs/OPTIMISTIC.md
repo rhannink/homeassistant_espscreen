@@ -50,6 +50,7 @@ A wish is one wanted value of one field of one entity (`optimistic::Field`). Its
 3. **Sent.** The action asks Home Assistant for an answer where it can (`watch_call`). A device that takes longer
    than `SLOW_SHOW` (1 s) to come round gets "Updating..." on the tile's second line and on its card, as Apple's Home
    app says for a slow accessory; the wished value stays. A device that answers in time never shows it.
+   ESPHome 2026.12 reports a failed send to the callback; older ESPHome releases register before sending.
 4. **Squared** by whatever comes first:
    - Home Assistant reports the wished value: the wish ends. This is the normal case.
    - Home Assistant reports the value from before the tap: that message left before the action arrived (a Hue room

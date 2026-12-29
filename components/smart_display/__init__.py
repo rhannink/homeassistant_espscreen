@@ -116,6 +116,14 @@ async def to_code(config):
 
         logger.request_log_listener()
     if CORE.is_esp32:
+        # The ESP-IDF 6 native toolchain can put a large UI function too far
+        # from its literal pool on the original ESP32. Keep literals nearby.
+        from esphome.components import esp32
+
+        if (str(esp32.get_esp32_variant()).lower() == "esp32"
+                and getattr(CORE, "using_toolchain_esp_idf", False)
+                and hasattr(esp32, "add_src_cmake")):
+            esp32.add_src_cmake('target_compile_options(${COMPONENT_LIB} PRIVATE "-mtext-section-literals")')
         for wrap in DIAGNOSTIC_WRAPS:
             cg.add_build_flag(f"-Wl,--wrap={wrap}")
     if _esp32_p4():
